@@ -44,7 +44,7 @@ int	ft_printpointer(unsigned long long prt)
 	else
 	{
 		if (prt <= 9)
-			ft_putchar(prt + 48);
+			ft_putchar(prt + '0');
 		else
 			ft_putchar(prt - 10 + 'a');
 	}

@@ -12,15 +12,15 @@
 // Return the length
 int	ft_hexlen(unsigned int num)
 {
-	int	length;
+	int	len;
 
-	length = 0;
+	len = 0;
 	while (num != 0)
 	{
 		num = num / 16;
-		length++;
+		len++;
 	}
-	return (length);
+	return (len);
 }
 
 // This function converts an unsigned integer
