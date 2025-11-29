@@ -1,3 +1,14 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_printf_p.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: esnavarr <esnavarr@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/11/29 17:41:37 by esnavarr          #+#    #+#             */
+/*   Updated: 2025/11/29 18:15:56 by esnavarr         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include "../ft_printf.h"
 
@@ -9,6 +20,8 @@ static int	ft_countpointer(unsigned long long prt)
 {
 	int	count;
 
+	if (prt == 0)
+		return (1);
 	count = 0;
 	while (prt != 0)
 	{
@@ -61,15 +74,15 @@ int	ft_printpointer(unsigned long long prt)
 // increment len by the number of digits
 int	ft_putpointer(unsigned long long ptr)
 {
-	int		len;
+	int	len;
 
 	len = 0;
 	if (ptr == 0)
 	{
-		len += write (1, "(nil)", 5);
+		len += write(1, "(nil)", 5);
 		return (len);
 	}
-	len = write (1, "0x", 2);
+	len = write(1, "0x", 2);
 	len += ft_printpointer(ptr);
 	return (len);
 }

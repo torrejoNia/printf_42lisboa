@@ -1,3 +1,14 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_printf.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: esnavarr <esnavarr@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/11/29 18:31:00 by esnavarr          #+#    #+#             */
+/*   Updated: 2025/11/29 18:31:04 by esnavarr         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include "../ft_printf.h"
 
@@ -30,9 +41,9 @@ int	ft_printf_arg(va_list args, const char format)
 // Otherwise, print the character and add 1 to length
 int	ft_printf(const char *format, ...)
 {
-	va_list		args;
-	size_t		i;
-	int			length;
+	va_list	args;
+	size_t	i;
+	int		length;
 
 	if (!format)
 		return (-1);
@@ -54,9 +65,9 @@ int	ft_printf(const char *format, ...)
 	return (length);
 }
 
-// printf example output 
+// printf example output
 /*
-int main()
+int	main(void)
 {
 	printf ("Characters: %c %c \n", 'a', 65);
 	printf ("Decimals: %d %ld\n", 1977, 650000L);
@@ -67,7 +78,6 @@ int main()
 	printf ("floats: %4.2f %+.0e %E \n", 3.1416, 3.1416, 3.1416);
 	printf ("Width trick: %*d \n", 5, 10);
 	printf ("%s \n", "A string");
-
 	ft_printf ("Characters: %c %c \n", 'a', 65);
 	ft_printf ("Decimals: %d %ld\n", 1977, 650000L);
 	ft_printf ("Preceding with blanks: %10d \n", 1977);
@@ -77,6 +87,6 @@ int main()
 	ft_printf ("floats: %4.2f %+.0e %E \n", 3.1416, 3.1416, 3.1416);
 	ft_printf ("Width trick: %*d \n", 5, 10);
 	ft_printf ("%s \n", "A string");
-	return 0;
+	return (0);
 }
 */

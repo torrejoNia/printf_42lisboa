@@ -1,3 +1,14 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_printf_funcs.c                                  :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: esnavarr <esnavarr@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/11/29 18:30:04 by esnavarr          #+#    #+#             */
+/*   Updated: 2025/11/29 18:30:13 by esnavarr         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include "../ft_printf.h"
 
@@ -22,15 +33,15 @@ int	ft_putchar(char c)
 // and return the length of the string
 int	ft_putstr(char *str)
 {
-	int		len;
+	int	len;
 
 	if (!str)
 	{
-		write (1, "(null)", 6);
+		write(1, "(null)", 6);
 		return (6);
 	}
 	len = ft_strlen(str);
-	write (1, str, len);
+	write(1, str, len);
 	return (len);
 }
 

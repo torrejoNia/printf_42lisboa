@@ -1,3 +1,14 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_printf_un.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: esnavarr <esnavarr@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/11/29 18:30:22 by esnavarr          #+#    #+#             */
+/*   Updated: 2025/11/29 18:30:29 by esnavarr         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include "../ft_printf.h"
 
@@ -71,12 +82,12 @@ char	*ft_utoa(unsigned int n)
 // Return the length
 int	ft_putunsigned(unsigned int n)
 {
-	int		len;
-	char	*num;
+	int len;
+	char *num;
 
 	len = 0;
 	if (n == 0)
-		len += write (1, "0", 1);
+		len += write(1, "0", 1);
 	else
 	{
 		num = ft_utoa(n);
