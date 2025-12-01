@@ -6,31 +6,18 @@
 /*   By: esnavarr <esnavarr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/29 18:30:04 by esnavarr          #+#    #+#             */
-/*   Updated: 2025/11/29 18:30:13 by esnavarr         ###   ########.fr       */
+/*   Updated: 2025/12/01 18:24:12 by esnavarr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../ft_printf.h"
 
-// This function prints a single character to the console
-
-// Write the character 'c' to the console
 int	ft_putchar(char c)
 {
 	write(1, &c, 1);
 	return (1);
 }
 
-// This function prints a string to the console
-// and returns the length of the string if successful
-
-// If the string is NULL, print "(null)" to the console
-// and return 6 (the length of "(null)")
-
-// Calculate the length of the string
-
-// Write the string to the console
-// and return the length of the string
 int	ft_putstr(char *str)
 {
 	int	len;
@@ -45,17 +32,6 @@ int	ft_putstr(char *str)
 	return (len);
 }
 
-// This function converts an integer to a string,
-// prints the string to the console,
-// and returns the length of the string if successful
-
-// Convert the integer 'n' to a string
-
-// Print the string to the console
-
-// Free the memory used by the string
-
-// Return the length of the string
 int	ft_putnumb(int n)
 {
 	int		len;

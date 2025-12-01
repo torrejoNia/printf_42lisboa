@@ -6,14 +6,14 @@
 /*   By: esnavarr <esnavarr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/29 18:31:00 by esnavarr          #+#    #+#             */
-/*   Updated: 2025/11/29 18:31:04 by esnavarr         ###   ########.fr       */
+/*   Updated: 2025/12/01 18:24:26 by esnavarr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../ft_printf.h"
 
-// This function processes a single format specifier
-// and returns the number of characters printed
+/* #include <stdio.h> */
+
 int	ft_printf_arg(va_list args, const char format)
 {
 	if (format == 'c')
@@ -21,7 +21,7 @@ int	ft_printf_arg(va_list args, const char format)
 	else if (format == 's')
 		return (ft_putstr(va_arg(args, char *)));
 	else if (format == 'p')
-		return (ft_putpointer(va_arg(args, unsigned long long)));
+		return (ft_putpointer((unsigned long long)va_arg(args, void *)));
 	else if (format == 'd' || format == 'i')
 		return (ft_putnumb(va_arg(args, int)));
 	else if (format == 'u')
@@ -33,12 +33,6 @@ int	ft_printf_arg(va_list args, const char format)
 	return (0);
 }
 
-// This function is a custom implementation of the printf function in C
-
-// If a '%' character is encountered, process the following
-// format specifier and add the return value to length
-
-// Otherwise, print the character and add 1 to length
 int	ft_printf(const char *format, ...)
 {
 	va_list	args;
@@ -54,39 +48,77 @@ int	ft_printf(const char *format, ...)
 	{
 		if (format[i] == '%')
 		{
+			if (!format[i + 1])
+				break ;
 			length += ft_printf_arg(args, format[i + 1]);
-			i++;
+			i += 2;
+			continue ;
 		}
-		else
-			length += ft_putchar(format[i]);
+		length += ft_putchar(format[i]);
 		i++;
 	}
 	va_end(args);
 	return (length);
 }
 
-// printf example output
 /*
 int	main(void)
 {
-	printf ("Characters: %c %c \n", 'a', 65);
-	printf ("Decimals: %d %ld\n", 1977, 650000L);
-	printf ("Preceding with blanks: %10d \n", 1977);
-	printf ("Preceding with zeros: %010d \n", 1977);
-	printf ("Some different radices: %d %x %o \n", 100, 100, 100));
-	printf ("Some different radices: %#x %#o \n", 100, 100));
-	printf ("floats: %4.2f %+.0e %E \n", 3.1416, 3.1416, 3.1416);
-	printf ("Width trick: %*d \n", 5, 10);
-	printf ("%s \n", "A string");
-	ft_printf ("Characters: %c %c \n", 'a', 65);
-	ft_printf ("Decimals: %d %ld\n", 1977, 650000L);
-	ft_printf ("Preceding with blanks: %10d \n", 1977);
-	ft_printf ("Preceding with zeros: %010d \n", 1977);
-	ft_printf ("Some different radices: %d %x %o \n", 100, 100, 100));
-	ft_printf ("Some different radices: %#x %#o \n", 100, 100));
-	ft_printf ("floats: %4.2f %+.0e %E \n", 3.1416, 3.1416, 3.1416);
-	ft_printf ("Width trick: %*d \n", 5, 10);
-	ft_printf ("%s \n", "A string");
+	int     n = 12345;
+	char    c = 'Z';
+	char    *str = "Hello world!";
+	void    *ptr = &n;
+	unsigned int u = 4294967295;
+	unsigned int b = 305441741;
+
+	printf("Char: %c\n", c);
+	printf("String: %s\n", str);
+	printf("Pointer: %p\n", ptr);
+	printf("Signed int: %d\n", n);
+	printf("Unsigned int: %u\n", u);
+	printf("Hex lowercase: %x\n", b);
+	printf("Hex uppercase: %X\n", b);
+	printf("Percent: %%\n");
+
+	ft_printf("Char: %c\n", c);
+	ft_printf("String: %s\n", str);
+	ft_printf("Pointer: %p\n", ptr);
+	ft_printf("Signed int: %d\n", n);
+	ft_printf("Unsigned int: %u\n", u);
+	ft_printf("Hex lowercase: %x\n", b);
+	ft_printf("Hex uppercase: %X\n", b);
+	ft_printf("Percent: %%\n");
+
 	return (0);
-}
-*/
+} */
+
+/*
+int	main(void)
+{
+	int     n = 0;
+	char    c = '\0';
+	char    *str = NULL;
+	void    *ptr = NULL;
+	unsigned int u = 0;
+	unsigned int b = 0;
+
+	printf("Char: %c\n", c);
+	printf("String: %s\n", str);
+	printf("Pointer: %p\n", ptr);
+	printf("Signed int: %d\n", n);
+	printf("Unsigned int: %u\n", u);
+	printf("Hex lowercase: %x\n", b);
+	printf("Hex uppercase: %X\n", b);
+	printf("Percent: %%\n");
+
+	ft_printf("Char: %c\n", c);
+	ft_printf("String: %s\n", str);
+	ft_printf("Pointer: %p\n", ptr);
+	ft_printf("Signed int: %d\n", n);
+	ft_printf("Unsigned int: %u\n", u);
+	ft_printf("Hex lowercase: %x\n", b);
+	ft_printf("Hex uppercase: %X\n", b);
+	ft_printf("Percent: %%\n");
+
+	return (0);
+} */
